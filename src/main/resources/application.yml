@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/student_course_db
+    username: aysuserkerova
+    password: "" # leave blank if no password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

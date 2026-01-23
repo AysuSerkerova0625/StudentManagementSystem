@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/courses")
+@RequestMapping("/api/courses")
 public class CourseController {
 
     private final CourseService courseService;
@@ -16,21 +16,21 @@ public class CourseController {
         this.courseService = courseService;
     }
 
-    // @PostMapping
-    @GetMapping("/add")
-    public Course addCourse(@RequestParam String name) {
-        return courseService.addCourse(name);
+    // Create a new course
+    @PostMapping
+    public Course addCourse(@RequestParam String title) {
+        return courseService.addCourse(title);
     }
 
+    // List all courses
     @GetMapping
     public List<Course> listCourses() {
         return courseService.getAllCourses();
     }
 
-    // DELETE
-    // @DeleteMapping("/{id}")
-    @GetMapping("/delete/{id}")
-    public void deleteCourse(@PathVariable Long id) {
-        courseService.deleteCourse(id);
+    // Get course by ID
+    @GetMapping("/{id}")
+    public Course getCourse(@PathVariable Long id) {
+        return courseService.getCourseById(id);
     }
 }

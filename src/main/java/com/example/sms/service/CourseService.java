@@ -3,42 +3,44 @@ package com.example.sms.service;
 import com.example.sms.exception.InvalidInputException;
 import com.example.sms.exception.ResourceNotFoundException;
 import com.example.sms.model.Course;
+import com.example.sms.repository.CourseRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class CourseService {
 
-    private final List<Course> courses = new ArrayList<>();
-    private Long idCounter = 1L;
+    private final CourseRepository courseRepository;
 
-    public Course addCourse(String name) {
+    public CourseService(CourseRepository courseRepository) {
+        this.courseRepository = courseRepository;
+    }
 
-        if (name == null || name.isBlank()) {
+    // Create a new course
+    public Course addCourse(String title) {
+        if (title == null || title.isBlank()) {
             throw new InvalidInputException("Course name cannot be empty");
         }
 
-        Course course = new Course(idCounter++, name);
-        courses.add(course);
-        return course;
+        Course course = new Course(title); // Only pass title; JPA generates the id
+        return courseRepository.save(course);
     }
 
+    // Get all courses
     public List<Course> getAllCourses() {
-        return courses;
+        return courseRepository.findAll();
     }
 
+    // Get course by ID
     public Course getCourseById(Long id) {
-        return courses.stream()
-                .filter(c -> c.getId().equals(id))
-                .findFirst()
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Course not found with id: " + id));
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
     }
 
+    // Delete course
     public void deleteCourse(Long id) {
         Course course = getCourseById(id);
-        courses.remove(course);
+        courseRepository.delete(course);
     }
 }
